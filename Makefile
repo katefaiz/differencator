@@ -9,25 +9,24 @@ CXXFLAGS := -std=c++11 -D_DEBUG -ggdb3 -std=c++17 -O0 -Wall -Wextra -Weffc++ -Wa
 -fstrict-overflow -flto-odr-type-merging -fno-omit-frame-pointer -Wlarger-than=8192 -Wstack-usage=8192 -pie -fPIE -Werror=vla \
 -fsanitize=address,alignment,bool,bounds,enum,float-cast-overflow,float-divide-by-zero,integer-divide-by-zero,leak,nonnull-attribute,null,object-size,return,returns-nonnull-attribute,shift,signed-integer-overflow,undefined,unreachable,vla-bound,vptr
 
-LIST_OBJ := ./main.o ./differencator.o 
+LIST_OBJ := ./build/main.o ./build/differencator.o 
 
 all: diff
 
 diff: $(LIST_OBJ)
-	g++ $(CXXFLAGS) $(LIST_OBJ) -o ./diff
+	g++ $(CXXFLAGS) $(LIST_OBJ) -o ./build/diff
 
-./main.o: ./main.cpp
+./build/main.o: ./main.cpp
 	g++ $(CXXFLAGS) -c $< -o $@
 
-./differencator.o: ./differencator.cpp
+./build/differencator.o: ./differencator.cpp
 	g++ $(CXXFLAGS) -c $< -o $@
 
 
 run: diff
-	./diff
+	./build/diff
 
 clean:
-	rm -rf ./*.o ./diff
-	rm -rf ./png/*.png
+	rm -rf ./build/*.o ./diff
 
 
